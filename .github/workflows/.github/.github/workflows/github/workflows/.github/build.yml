@@ -1,0 +1,19 @@
+name: Build StandRiseCheat
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install Theos
+        run: |
+          brew install ldid xz
+          git clone --recursive https://github.com/theos/theos.git $HOME/theos
+      - name: Build
+        run: |
+          export THEOS=$HOME/theos
+          make package
+      - uses: actions/upload-artifact@v3
+        with:
+          name: StandRiseCheat
+          path: .theos/obj/debug/StandRiseCheat.dylib
